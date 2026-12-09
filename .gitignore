@@ -20,3 +20,8 @@ reference/
 .dev.*
 *.tmp
 
+# 自动化产生的临时截图（正式截图在 docs/assets/）
+.smoke-*.png
+.shot-*.png
+.diag*.png
+

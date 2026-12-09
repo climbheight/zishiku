@@ -26,3 +26,34 @@
 - [FAIL] S10 文档承诺但 package.json 没有：assets:build, verify
 
 
+## 2026-12-09 21:04  RED
+
+- 新增 3 / 修改 1 / 删除 0
+- 新增：.diag.png、.smoke-fail.png、scripts\diag.mjs
+- 改动：docs\reviews\REVIEW-LOG.md
+- [WARN] S8 文件清单已变化（当前 68dfb8bfb6765cb5），重跑 scripts\tree.bat
+- [WARN] S9 tests 下没有测试文件：核心纯逻辑必须有测试
+- [FAIL] S10 文档承诺但 package.json 没有：assets:build, verify
+
+
+## 2026-12-09 21:10  RED
+
+- 新增 7 / 修改 9 / 删除 0
+- 新增：.shot-1024.png、.shot-drawer.png、.smoke-list.png、docs\reviews\REMEDIATION-2026-12-09-01.md、public\favicon.svg、scripts\diag2.mjs、scripts\shots.mjs
+- 改动：.smoke-fail.png、docs\reviews\REVIEW-LOG.md、index.html、scripts\diag.mjs、scripts\smoke.mjs、src\features\catalog\CardGrid.tsx、src\features\catalog\DetailDrawer.tsx、src\features\catalog\service.ts
+- [WARN] S8 文件清单已变化（当前 205802942309f315），重跑 scripts\tree.bat
+- [WARN] S9 tests 下没有测试文件：核心纯逻辑必须有测试
+- [FAIL] S10 文档承诺但 package.json 没有：assets:build, verify
+
+
+## 2026-12-09 21:14  RED
+
+- 新增 6 / 修改 10 / 删除 3
+- 新增：docs\architecture\verification.md、docs\assets\detail-drawer.png、docs\assets\list-1024.png、docs\assets\list-dark-costumes.png、scripts\monitor.bat、scripts\monitor.ps1
+- 改动：docs\architecture\technical-report.md、docs\business\prd.md、docs\reviews\REMEDIATION-2026-12-09-01.md、docs\reviews\REVIEW-LOG.md、package.json、README.md、src\domain\schema.ts、src\features\catalog\service.ts
+- 删除：.diag.png、scripts\diag.mjs、scripts\diag2.mjs
+- [WARN] S8 文件清单已变化（当前 d64cc451c2cdfbef），重跑 scripts\tree.bat
+- [WARN] S9 tests 下没有测试文件：核心纯逻辑必须有测试
+- [FAIL] S10 文档承诺但 package.json 没有：assets:build, verify
+
+

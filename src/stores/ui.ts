@@ -29,7 +29,6 @@ type UiState = {
   favOnly: boolean;
   favorites: string[];
   tray: string[];
-  allowSensitive: boolean;
   setTheme: (t: 'light' | 'dark') => void;
   setTab: (t: TabKey) => void;
   setQuery: (q: string) => void;
@@ -39,7 +38,6 @@ type UiState = {
   toggleFavOnly: () => void;
   toggleFavorite: (id: string) => void;
   toggleTray: (id: string) => void;
-  setAllowSensitive: (v: boolean) => void;
 };
 
 export const useUi = create<UiState>()(
@@ -53,7 +51,6 @@ export const useUi = create<UiState>()(
       favOnly: false,
       favorites: [],
       tray: [],
-      allowSensitive: false,
       setTheme: (theme) => set({ theme }),
       setTab: (tab) => set({ tab, cats: [] }),
       setQuery: (query) => set({ query }),
@@ -72,7 +69,6 @@ export const useUi = create<UiState>()(
         set((s) => ({
           tray: s.tray.includes(id) ? s.tray.filter((x) => x !== id) : [...s.tray, id],
         })),
-      setAllowSensitive: (allowSensitive) => set({ allowSensitive }),
     }),
     {
       name: 'zsk.ui',

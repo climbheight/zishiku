@@ -1,22 +1,21 @@
 import { Heart, Layers } from 'lucide-react';
-import type { CostumeCard, PoseGroup } from '@/domain/schema';
+import type { CatalogItem } from '@/domain/schema';
 import { cn } from '@/lib/utils';
+import { keyOf } from '@/features/catalog/service';
 
 type Props = {
-  item: PoseGroup | CostumeCard;
+  item: CatalogItem;
   favorite: boolean;
   onOpen: () => void;
   onFavorite: () => void;
 };
 
-function isPose(item: PoseGroup | CostumeCard): item is PoseGroup {
-  return 'lines' in item;
-}
-
 export function CatalogCard({ item, favorite, onOpen, onFavorite }: Props) {
-  const pose = isPose(item);
-  const label = pose ? item.no : item.id;
-  const angleCount = pose ? item.lines.reduce((n, l) => n + l.angles.length, 0) : 0;
+  const isPose = 'line' in item;
+  const label = isPose ? item.no : item.id;
+  const title = isPose ? item.line : item.ti;
+  const sub = isPose ? item.lineEn || item.en : item.en;
+  const angleCount = isPose ? item.angles.length : 0;
 
   return (
     <article className="group flex min-w-0 flex-col">
@@ -25,7 +24,7 @@ export function CatalogCard({ item, favorite, onOpen, onFavorite }: Props) {
           type="button"
           onClick={onOpen}
           className="absolute inset-0 h-full w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ac)]"
-          aria-label={`查看 ${label} 详情`}
+          aria-label={`查看 ${label} ${title} 详情`}
         >
           {/* 占位封面：分类色渐变 + 编号；真图接入后由 asset-pipeline 替换 */}
           <span
@@ -37,7 +36,7 @@ export function CatalogCard({ item, favorite, onOpen, onFavorite }: Props) {
           />
           <span
             aria-hidden
-            className="absolute inset-x-0 bottom-0 select-none p-3 text-left text-[26px] font-semibold leading-none tracking-tight text-white/85"
+            className="absolute inset-x-0 bottom-0 select-none p-3 text-left text-[24px] font-semibold leading-none tracking-tight text-[var(--bg)]"
           >
             {label}
           </span>
@@ -48,7 +47,7 @@ export function CatalogCard({ item, favorite, onOpen, onFavorite }: Props) {
 
         <button
           type="button"
-          aria-label={favorite ? `取消收藏 ${label}` : `收藏 ${label}`}
+          aria-label={favorite ? `取消收藏 ${label} ${title}` : `收藏 ${label} ${title}`}
           aria-pressed={favorite}
           onClick={onFavorite}
           className={cn(
@@ -61,10 +60,10 @@ export function CatalogCard({ item, favorite, onOpen, onFavorite }: Props) {
       </div>
 
       <div className="mt-2 flex min-w-0 flex-col gap-0.5">
-        <span className="truncate text-[13px] font-medium text-[var(--tx)]">{item.ti || label}</span>
+        <span className="truncate text-[13px] font-medium text-[var(--tx)]">{title}</span>
         <span className="flex items-center gap-1.5 text-[11px] text-[var(--mu)]">
-          <span className="truncate">{item.en}</span>
-          {pose ? (
+          <span className="truncate">{sub}</span>
+          {isPose ? (
             <span className="ml-auto inline-flex shrink-0 items-center gap-0.5">
               <Layers className="size-3" />
               {angleCount}
@@ -72,6 +71,7 @@ export function CatalogCard({ item, favorite, onOpen, onFavorite }: Props) {
           ) : null}
         </span>
       </div>
+      <span className="sr-only">{keyOf(item)}</span>
     </article>
   );
 }

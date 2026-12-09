@@ -41,23 +41,19 @@ export type Angle = z.infer<typeof angleSchema>;
 export type PoseRow = z.infer<typeof poseRowSchema>;
 export type Costume = z.infer<typeof costumeSchema>;
 
-/** 按 no 聚合后的姿势组：一个动作的多个视角/线条 */
-export type PoseGroup = {
-  no: string;
-  ti: string;
-  zh: string;
-  en: string;
-  cat: string;
+/**
+ * 姿势卡：一条 line 一行一张卡（288 张）。
+ * 卡内保留该 line 的 5 个角度，详情抽屉按角度切换。
+ * favorites 用 `no-line` 作键，避免 288 行共用 80 个 no 互相顶掉。
+ */
+export type PoseCard = PoseRow & {
+  key: string;
   catColor: string;
-  lines: { line: string; lineEn: string; angles: Angle[] }[];
-  cover: Angle | null;
-  rating: 'general' | 'sensitive';
 };
 
 export type CostumeCard = Costume & {
   catColor: string;
-  rating: 'general' | 'sensitive';
 };
 
-/** 列表视图统一类型：姿势组或服装条目 */
-export type CatalogItem = PoseGroup | CostumeCard;
+/** 列表视图统一类型 */
+export type CatalogItem = PoseCard | CostumeCard;

@@ -27,7 +27,7 @@
 7. **测试**：核心纯逻辑必须有测试，`tests\` 与 `src` 镜像，不散落在源码目录。
 8. **注释规范**：Doxygen 风格；Python 用 `##` 块；每个 public 成员有 `@brief`，非平凡参数写 `[in]/[out]`。
 9. **依赖位置**：依赖装在项目内；共享工具装 E 盘专属目录；**禁止落 C 盘**。
-10. **内容与版权**：受版权保护的图片不进交付物；内容分级字段落地，默认只展示 `general`。
+10. **内容与版权**：受版权保护的图片不进交付物；构建期断言 `dist` 内无外链图片域名。
 11. **提交纪律**：Conventional Commits（`feat|fix|docs|refactor|test|chore(scope): 说明`），一次提交一件事。
 12. **可复现**：从干净环境 `npm install` + `scripts\build.bat` 能出产物，命令只从 `scripts\` 走。
 

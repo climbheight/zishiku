@@ -32,7 +32,6 @@ export function useCatalog() {
   const sort = useUi((s) => s.sort);
   const favOnly = useUi((s) => s.favOnly);
   const favorites = useUi((s) => s.favorites);
-  const allowSensitive = useUi((s) => s.allowSensitive);
 
   const [debounced, setDebounced] = useState(query);
   useEffect(() => {
@@ -44,20 +43,11 @@ export function useCatalog() {
     tab === 'poses' ? (data?.poses ?? []) : tab === 'costumes' ? (data?.costumes ?? []) : [];
 
   const visible = useMemo(
-    () =>
-      applyFilters({
-        items: base,
-        query: debounced,
-        cats,
-        favOnly,
-        favorites,
-        allowSensitive,
-        sort,
-      }),
-    [base, debounced, cats, favOnly, favorites, allowSensitive, sort],
+    () => applyFilters({ items: base, query: debounced, cats, favOnly, favorites, sort }),
+    [base, debounced, cats, favOnly, favorites, sort],
   );
 
-  const catsCount = useMemo(() => countByCat(base.filter((i) => allowSensitive || i.rating === 'general')), [base, allowSensitive]);
+  const catsCount = useMemo(() => countByCat(base), [base]);
 
   return { data, loading, error, visible, catsCount, total: base.length };
 }

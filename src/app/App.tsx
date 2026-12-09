@@ -6,8 +6,9 @@ import { FilterChips } from '@/features/shell/FilterChips';
 import { CardGrid } from '@/features/catalog/CardGrid';
 import { DetailDrawer } from '@/features/catalog/DetailDrawer';
 import { useCatalog } from '@/features/catalog/useCatalog';
+import { keyOf } from '@/features/catalog/service';
 import { useUi } from '@/stores/ui';
-import type { CostumeCard, PoseGroup } from '@/domain/schema';
+import type { CatalogItem } from '@/domain/schema';
 
 export function App() {
   const { data, loading, error, visible, catsCount, total } = useCatalog();
@@ -17,7 +18,7 @@ export function App() {
   const toggleTray = useUi((s) => s.toggleTray);
   const theme = useUi((s) => s.theme);
 
-  const [active, setActive] = useState<PoseGroup | CostumeCard | null>(null);
+  const [active, setActive] = useState<CatalogItem | null>(null);
   const [open, setOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -36,7 +37,7 @@ export function App() {
     [data],
   );
 
-  const activeId = active ? ('no' in active ? active.no : active.id) : null;
+  const activeId = active ? keyOf(active) : null;
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-[var(--bg)]">

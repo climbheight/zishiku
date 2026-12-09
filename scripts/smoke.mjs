@@ -43,8 +43,8 @@ try {
   };
 
   const c0 = await parseCount();
-  check('姿势总数=80 组', c0.total === 80, JSON.stringify(c0));
-  check('默认已隐藏 sensitive（当前数 < 总数）', c0.shown < c0.total, JSON.stringify(c0));
+  check('姿势总数=288 张（一行一卡）', c0.total === 288, JSON.stringify(c0));
+  check('不再做内容分级：全部可见', c0.shown === c0.total, JSON.stringify(c0));
 
   const cards = page.locator('article');
   check('首屏渲染出卡片', (await cards.count()) >= 8, `cards=${await cards.count()}`);
@@ -59,20 +59,27 @@ try {
   check('抽屉含中文提示词区', await dlg.locator('h3:has-text("中文提示词")').count() > 0);
   check('抽屉标题含条目编号', (await dlg.innerText()).includes(firstLabel.replace(/^查看\s*|\s*详情$/g, '').slice(0, 2)));
 
-  // 角度 chips 切换选中态
-  const chips = dlg.locator('button[aria-pressed]');
-  const chipCount = await chips.count();
-  check('角度 chips >= 5', chipCount >= 5, `chips=${chipCount}`);
-  await chips.nth(1).click();
-  check('点击第 2 个视角后 aria-pressed 切换', (await chips.nth(1).getAttribute('aria-pressed')) === 'true');
+  // 角度切换：一张卡固定 5 个角度 chip
+  const stack = dlg.locator('button[aria-pressed]');
+  check('可切换按钮 >= 5（角度 chips）', (await stack.count()) >= 5, `pressed-buttons=${await stack.count()}`);
+  const angleChips = dlg.locator('button').filter({ hasText: /^(正面|俯拍|仰拍|侧面|斜侧)$/ });
+  const angleCount = await angleChips.count();
+  check('角度 chips = 5', angleCount === 5, `angles=${angleCount}`);
+  if (angleCount === 5) {
+    await angleChips.nth(1).click();
+    check('切到第 2 个角度后选中', (await angleChips.nth(1).getAttribute('aria-pressed')) === 'true');
+    check('第 1 个角度取消选中', (await angleChips.nth(0).getAttribute('aria-pressed')) === 'false');
+  }
 
   // 复制按钮存在（不真正断言剪贴板内容，headless 权限不稳定）
   check('复制按钮存在', await dlg.locator('button:has-text("复制")').count() >= 2);
 
   // 收藏
-  await dlg.locator('button:has-text("收藏")').first().click();
+  await dlg.getByRole('button', { name: '收藏', exact: true }).click();
   const favStore = await page.evaluate(() => localStorage.getItem('zsk.ui'));
-  check('收藏写入 zsk.ui', Boolean(favStore && JSON.parse(favStore).state.favorites.length > 0), (favStore ?? '').slice(0, 80));
+  const favState = favStore ? JSON.parse(favStore).state : null;
+  check('收藏写入 zsk.ui', Boolean(favState && favState.favorites.length === 1), (favStore ?? '').slice(0, 80));
+  check('收藏不会误写托盘', Boolean(favState && favState.tray.length === 0), JSON.stringify(favState?.tray));
 
   await page.keyboard.press('Escape');
   await page.waitForSelector('[role="dialog"]', { state: 'detached', timeout: 5000 });
@@ -109,16 +116,13 @@ try {
   await page.waitForTimeout(300);
 
   // 主题切换
-  await page.locator('button[aria-label*="主题"]').first().click();
+  await page.locator('button[aria-label^="切换到"]').first().click();
   await page.waitForTimeout(200);
   const theme = await page.evaluate(() => document.documentElement.dataset.theme);
   check('主题切到 dark', theme === 'dark', String(theme));
 
-  // 分级开关：解锁后应显示全部
-  await page.locator('button[aria-label*="分级"]').first().click();
-  await page.waitForTimeout(300);
-  const c5 = await parseCount();
-  check('解锁分级后显示全部姿势', c5.shown === c5.total, JSON.stringify(c5));
+  // 顶栏不再有内容分级开关
+  check('无内容分级按钮', (await page.getByRole('button', { name: '内容分级' }).count()) === 0);
 
   // 切换服装栏目
   await page.locator('button:has-text("服装")').first().click();

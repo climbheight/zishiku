@@ -1,0 +1,10 @@
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('E:/code/rea/package.json')('playwright-core');
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto('http://localhost:5177/?t=' + Date.now(), { waitUntil: 'domcontentloaded' });
+await p.waitForSelector('article');
+await p.waitForTimeout(700);
+await p.screenshot({ path: 'E:/code/zishiku/docs/assets/list-light-poses.png' });
+await browser.close();
+console.log('ok');
