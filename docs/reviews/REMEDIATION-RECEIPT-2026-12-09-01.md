@@ -62,3 +62,45 @@ npm run smoke        → 25/25 passed（重构后 UI 行为无回归）
 ## 未动 / 待老板决策
 
 - **D1**：`public/data/poses.json` 与 `costumes.json` 的文案版权路径（A 改写 / B 索权 / C 收窄）未动，按红线等老板拍板；本回执结论按整改单要求标注「存在未决版权项」。
+
+---
+
+# 观察项回执（复核通过后追加，2026-12-09 21:55）
+
+> 范围：复核报告 O2 / O3 / O4；O1（真素材）属产品待办，本轮不动。D1 相关 JSON 未触碰。
+
+## O2 monitor 登记（scripts/README.md）
+
+- 文件：`scripts/README.md`
+- 动作：命令表新增一行 `monitor.bat / monitor.ps1`，写明能力（窗口位置 / 关键进程 / 5177 端口 / 开发日志尾部 / git 状态 / dist+tests 信号，快照落 `scripts\.cache\monitor\snapshot.json`），并显式标注 **只读：不注入键鼠输入、不杀进程、不改工程文件**；用法给出单次与 `-Watch -IntervalSeconds 20` 两种。
+- 验证：`Select-String scripts\README.md -Pattern 'monitor'` 命中该行；脚本头注释（monitor.ps1 第 2–8 行）与登记内容一致，无夸大。
+
+## O3 tree 只在变化时写时间戳（scripts/tools.ps1）
+
+- 文件：`scripts/tools.ps1`（`Invoke-Tree`、`Write-TreeLevel`）
+- 动作：
+  1. 生成内容先用占位符 `__TREE_GENERATED_AT__` 代替时间；读现有 `docs/STRUCTURE.md`，把其时间戳归一成同一占位符后逐字符比较，**正文一致则整文件不落盘**，控制台只打印 `[tree] unchanged: fingerprint ...`；
+  2. 正文不一致（目录或文件大小变了）才写盘并填入真实时间。
+  3. 顺带修掉一个必然抖动的隐患：结构树会把 `docs/STRUCTURE.md` 自身的字节数也列进树里，导致「写文件 → 自身长度变 → 正文变 → 再写」的死循环；现已在 `Write-TreeLevel` 中跳过该文件自身。
+- 验证（连续两次运行，取 SHA256）：
+```
+run1 → [tree] written ... (fingerprint 7950c36ea68b840b)   hash 变化 True（因为本轮改了 tools.ps1，正文确实变）
+run2 → [tree] unchanged: fingerprint 7950c36ea68b840b，未重写文件   hash 变化 False
+```
+- 副作用检查：`scripts\verify.bat` 的 S8 仍 PASS（指纹未变，正文已一致）。
+
+## O4 filter.test.ts 排序断言去半循环（tests/domain/filter.test.ts）
+
+- 文件：`tests/domain/filter.test.ts`
+- 动作：原用例把期望写成 `.slice().sort((a,b)=>a.localeCompare(b,'zh'))`，等于用被测规则验证自己。现改为**写死的期望序列**，并同时断言分类序列与 key 序列：
+  - 分类：`['春季', '夏季', '站姿', '坐姿', '坐姿']`（中文拼音序 春 chūn → 夏 xià → 站 zhàn → 坐 zuò，实测 `localeCompare('zh')` 与该序一致）
+  - key：`['SPR-0001', 'SPR-0002', 'P002-全身·标准', 'P001-全身·标准', 'P001-上半身']`（同分类内保持入参稳定顺序）
+- 用例名同步改为「按分类排序给出明确的中文拼音序序列（春季→夏季→站姿→坐姿）」，读得出断言对象。
+
+## 本轮复核结果
+
+```
+scripts\test.bat    → exit 0，Test Files 3 passed / Tests 28 passed
+scripts\verify.bat  → GREEN（FAIL 0 / WARN 0；S1–S10 全 PASS）
+scripts\tree.bat    → 首跑 written、复跑 unchanged（不再产生时间戳 diff）
+```

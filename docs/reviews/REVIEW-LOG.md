@@ -91,3 +91,26 @@
 - [WARN] S8 文件清单已变化（当前 73af2b1ed6b5f848），重跑 scripts\tree.bat
 
 
+
+## 2026-12-09 21:53  独立复核（R1–R3 逐条）
+
+依据 docs/reviews/VERIFICATION-2026-12-09-01.md；对象 74a8357，远端/本地 HEAD 一致。
+
+- R1 通过：tests/domain 3 文件 28 用例全绿（exit 0）；domain 纯函数抽取成立，断言具体。
+- R2 通过：verify 12/12 PASS；build exit 0（assets→tsc→vite→verify，11.89s）；反例 A（3 种 license 缺失）与反例 B（dist 注入 pwimg 外链）均由我在 detached worktree 内独立复现，分别 exit 1 且逐条点名；主工作区未动。
+- R3 通过：根目录恰好 7 文件；.dev.*/.shot-*/.smoke-* 与 diag*/shot-light 脚本回读均不存在；命令输出落 scripts/.cache/logs。
+- 素材核查：assets-build.mjs 无网络请求；public/img 3390 webp（1695+1695）35.4MB，占位特征，已 gitignore。
+- 观察项 O1 卡图为占位待补真图；O2 monitor.bat/ps1 未登记命令表；O3 结构树时间戳致每次重跑产生 diff；O4 排序用例半循环断言。均不阻断。
+- D1 未决：poses/costumes 未改动（2383BF449FA8 / 2CEE954FB700）。结论标注「存在未决版权项」。
+
+**最终判定：R1/R2/R3 通过复核，可关闭；工程结构 GREEN；交付结论附未决版权项。**
+
+## 2026-12-09 21:54  YELLOW
+
+- 新增 2 / 修改 8 / 删除 7
+- 新增：docs\reviews\REMEDIATION-RECEIPT-2026-12-09-01.md、docs\reviews\VERIFICATION-2026-12-09-01.md
+- 改动：docs\architecture\verification.md、docs\reviews\REVIEW-LOG.md、docs\STRUCTURE.md、README.md、scripts\build.bat、scripts\dev.bat、scripts\README.md、scripts\test.bat
+- 删除：.dev.err、.dev.log、.shot-1024.png、.shot-drawer.png、.smoke-fail.png、.smoke-list.png、scripts\shot-light.mjs
+- [WARN] S8 文件清单已变化（当前 7950c36ea68b840b），重跑 scripts\tree.bat
+
+
