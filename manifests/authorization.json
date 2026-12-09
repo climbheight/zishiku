@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "holder": "老板（项目所有权方）",
+  "scope": "本地测试、内部演示、内部交付（不含对外交付 / 上线 / 开放注册）",
+  "credential": "docs/reviews/DECISION-2026-12-09-02.md",
+  "reviewedAt": "2026-12-09",
+  "validUntil": null,
+  "releaseApproved": false,
+  "note": "对外发布前须完成二次授权复核：补齐范围、期限、凭证与可复用边界，将 releaseApproved 置为 true 并填写 validUntil；未通过 npm run release:gate 不得出交付包。"
+}

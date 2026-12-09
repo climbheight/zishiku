@@ -15,6 +15,8 @@
 | `shots.mjs` | 版式截图（1440 列表 / 详情抽屉 / 1024 列表），产物落 `.cache\screenshots` | `npm run shots`（先起 dev） |
 | `assets-build.mjs` | 按 `manifests/assets.json` 的 license 门槛产出 `public/img` webp + 缩略图，缺图生成分类色占位 | `npm run assets:build`（`-- --strict` 时缺源图也失败） |
 | `download-assets.mjs` | 直取原站 `o`（PNG 原图）/ `t`（webp 缩略）两档落 `assets/source`：4 路并发、每路 800ms 间隔、失败重试 3 次、校验文件头、已存在跳过；清单/缺失/体积统计落 `scripts/.cache/download` | `download-assets.bat`（或 `npm run assets:download`）；小批量 `-- --limit 10 --tag batch` |
+| `manifest-from-source.mjs` | 按 `assets/source` 实存文件 + 数据条目生成 `manifests/assets.json`（license=owner + ownerRef），缺文件逐条报错 | `npm run assets:manifest` |
+| `release-gate.mjs` | 发布前授权复核门禁：`manifests/authorization.json` 的范围/期限/凭证/批准位 + owner 条目 ownerRef，缺一项 exit 1 | `npm run release:gate`（对外发布前；本地/内部演示不需要） |
 | `verify.mjs` | 交付断言：dist 无原站外链、卡图覆盖/缺图率、缩略图、尺寸比例、id 对齐 | `npm run verify` |
 | `validate-data.mjs` | 数据契约校验（条数阈值 / 唯一键 / 图片字段） | `npm run validate:data` |
 | `git-pull.bat` | `git pull --ff-only`，不产生意外合并 | `git-pull.bat` |

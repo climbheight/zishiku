@@ -2,9 +2,10 @@
  * @brief 素材构建：按 manifests/assets.json 的硬门槛产出 public/img（webp + 缩略图），缺图按分类色生成占位。
  *
  * 规则来源：docs/architecture/asset-pipeline.md（不得放宽）
- *  - 每条 asset 必须有 license，取值仅 self / licensed / cc0 / cc-by
+ *  - 每条 asset 必须有 license，取值仅 self / licensed / cc0 / cc-by / owner
  *    · licensed 需 licenseRef
  *    · cc0 / cc-by 需 sourceUrl + author
+ *    · owner（老板自有授权）需 ownerRef（凭证编号/文件名）
  *  - 缺 license 或字段不全 → 构建失败，逐个列出条目（退出码 1）
  *  - assets/source 找不到源图 → 按分类色生成占位（渐变底 + 编号 + 角度角标，4:5 裁切），不阻断
  *  - 数据里没有 manifest 条目的卡（姿势取首角度、服装取单图）也生成占位，保证页面无破图
@@ -25,7 +26,7 @@ const CACHE_PATH = join(ROOT, 'scripts', '.cache', 'assets-build.json');
 const POSES = join(ROOT, 'public', 'data', 'poses.json');
 const COSTUMES = join(ROOT, 'public', 'data', 'costumes.json');
 
-const LICENSES = new Set(['self', 'licensed', 'cc0', 'cc-by']);
+const LICENSES = new Set(['self', 'licensed', 'cc0', 'cc-by', 'owner']);
 const STRICT = process.argv.includes('--strict');
 
 /** 角度中文 → 文件名 token（与 asset-pipeline.md §5 的 front/high/low/side/tq 对齐） */
@@ -93,8 +94,10 @@ function readManifest() {
     if (!item || typeof item !== 'object') return fail(`${tag} 不是对象`);
     if (!item.id) return fail(`${tag} 缺 id`);
     if (!item.license) return fail(`${tag} 缺 license（拒绝"先放进去再说"）`);
-    if (!LICENSES.has(item.license)) return fail(`${tag} license=${item.license} 不在允许集合 self/licensed/cc0/cc-by`);
+    if (!LICENSES.has(item.license)) return fail(`${tag} license=${item.license} 不在允许集合 self/licensed/cc0/cc-by/owner`);
     if (item.license === 'licensed' && !item.licenseRef) fail(`${tag} licensed 缺 licenseRef`);
+    // owner = 老板自有授权（DECISION-2026-12-09-02）：必须留凭证引用，禁止空口自称自有
+    if (item.license === 'owner' && !item.ownerRef) fail(`${tag} owner 缺 ownerRef（授权凭证编号/文件名）`);
     if ((item.license === 'cc0' || item.license === 'cc-by') && (!item.sourceUrl || !item.author)) {
       fail(`${tag} ${item.license} 缺 sourceUrl 或 author`);
     }

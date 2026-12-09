@@ -7,6 +7,8 @@
     "dev": "vite",
     "assets:build": "node scripts/assets-build.mjs",
     "assets:download": "node scripts/download-assets.mjs",
+    "assets:manifest": "node scripts/manifest-from-source.mjs",
+    "release:gate": "node scripts/release-gate.mjs",
     "build": "npm run assets:build && tsc --noEmit && vite build && npm run verify",
     "preview": "vite preview",
     "test": "vitest run",
