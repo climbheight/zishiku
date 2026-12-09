@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { loadCatalog, applyFilters, countByCat, type LoadedCatalog } from './service';
+import { loadCatalog, type LoadedCatalog } from './service';
+import { applyFilters, countByCat } from '@/domain/filter';
 import { useUi } from '@/stores/ui';
 import type { CatalogItem } from '@/domain/schema';
 
@@ -43,7 +44,7 @@ export function useCatalog() {
     tab === 'poses' ? (data?.poses ?? []) : tab === 'costumes' ? (data?.costumes ?? []) : [];
 
   const visible = useMemo(
-    () => applyFilters({ items: base, query: debounced, cats, favOnly, favorites, sort }),
+    () => applyFilters(base, { query: debounced, cats, favOnly, favorites, sort }),
     [base, debounced, cats, favOnly, favorites, sort],
   );
 

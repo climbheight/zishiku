@@ -3,7 +3,7 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { SearchX, Loader2 } from 'lucide-react';
 import type { CatalogItem } from '@/domain/schema';
 import { CatalogCard } from './CatalogCard';
-import { keyOf } from './service';
+import { keyOf } from '@/domain/filter';
 
 type Props = {
   items: CatalogItem[];

@@ -6,7 +6,7 @@ import { FilterChips } from '@/features/shell/FilterChips';
 import { CardGrid } from '@/features/catalog/CardGrid';
 import { DetailDrawer } from '@/features/catalog/DetailDrawer';
 import { useCatalog } from '@/features/catalog/useCatalog';
-import { keyOf } from '@/features/catalog/service';
+import { keyOf } from '@/domain/filter';
 import { useUi } from '@/stores/ui';
 import type { CatalogItem } from '@/domain/schema';
 

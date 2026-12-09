@@ -1,7 +1,7 @@
 import { Heart, Layers } from 'lucide-react';
 import type { CatalogItem } from '@/domain/schema';
 import { cn } from '@/lib/utils';
-import { keyOf } from '@/features/catalog/service';
+import { keyOf } from '@/domain/filter';
 
 type Props = {
   item: CatalogItem;

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { toggleId } from '@/domain/favorites';
 
 export type TabKey = 'poses' | 'costumes' | 'anime' | 'portraits' | 'expressions'
   | 'hair' | 'dynasties' | 'scenes' | 'lights' | 'props' | 'furniture';
@@ -59,16 +60,8 @@ export const useUi = create<UiState>()(
       clearCats: () => set({ cats: [] }),
       setSort: (sort) => set({ sort }),
       toggleFavOnly: () => set((s) => ({ favOnly: !s.favOnly })),
-      toggleFavorite: (id) =>
-        set((s) => ({
-          favorites: s.favorites.includes(id)
-            ? s.favorites.filter((x) => x !== id)
-            : [...s.favorites, id],
-        })),
-      toggleTray: (id) =>
-        set((s) => ({
-          tray: s.tray.includes(id) ? s.tray.filter((x) => x !== id) : [...s.tray, id],
-        })),
+      toggleFavorite: (id) => set((s) => ({ favorites: toggleId(s.favorites, id) })),
+      toggleTray: (id) => set((s) => ({ tray: toggleId(s.tray, id) })),
     }),
     {
       name: 'zsk.ui',
