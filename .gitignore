@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vite/
+*.local
+.DS_Store
+Thumbs.db
+assets/source/**
+!assets/source/.gitkeep
+
+# 审查工具快照与缓存（不进版本库）
+scripts/.cache/
+
+# 逆向证据：只读留档，不进交付包也不进版本库
+reference/
+
