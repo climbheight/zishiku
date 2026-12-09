@@ -1,8 +1,8 @@
 # 工程结构树
 
-> 本文件由 `scripts\tree.bat` 生成（最近生成：2026-12-09 21:45），**不要手改**。目录有变动就重新生成一次。
+> 本文件由 `scripts\tree.bat` 生成（最近生成：2026-12-09 21:47），**不要手改**。目录有变动就重新生成一次。
 >
-> 结构指纹：74a949fa8579edcd
+> 结构指纹：29485f2a5e92d19a
 
 ## 1. 目录树
 
@@ -11,7 +11,7 @@ zishiku/
 ├── assets/  (1 files)
 │   └── source/  (1 files)
 │       └── .gitkeep  (0 B)
-├── docs/  (20 files)
+├── docs/  (21 files)
 │   ├── api/  (1 files)
 │   │   └── data-contract.md  (3093 B)
 │   ├── architecture/  (6 files)
@@ -20,7 +20,7 @@ zishiku/
 │   │   ├── design-tokens.md  (2809 B)
 │   │   ├── site-map.md  (4183 B)
 │   │   ├── technical-report.md  (10247 B)
-│   │   └── verification.md  (2735 B)
+│   │   └── verification.md  (3178 B)
 │   ├── assets/  (4 files)
 │   │   ├── detail-drawer.png  (321618 B)
 │   │   ├── list-1024.png  (242545 B)
@@ -32,12 +32,13 @@ zishiku/
 │   │   └── user-flow.md  (2711 B)
 │   ├── db/  (1 files)
 │   │   └── local-data-model.md  (2258 B)
-│   ├── reviews/  (2 files)
+│   ├── reviews/  (3 files)
 │   │   ├── REMEDIATION-2026-12-09-01.md  (8571 B)
+│   │   ├── REMEDIATION-RECEIPT-2026-12-09-01.md  (5376 B)
 │   │   └── REVIEW-LOG.md  (5032 B)
 │   ├── README.md  (2227 B)
 │   ├── REVIEW-STANDARD.md  (3525 B)
-│   └── STRUCTURE.md  (3955 B)
+│   └── STRUCTURE.md  (199934 B)
 ├── manifests/  (1 files)
 │   └── assets.json  (268 B)
 ├── public/  (3393 files)
@@ -3441,11 +3442,11 @@ zishiku/
 │       ├── assets/  (30 files)
 │       ├── pages/  (2 files)
 │       └── README.md  (3754 B)
-├── scripts/  (22 files)
+├── scripts/  (25 files)
 │   ├── assets-build.mjs  (10360 B)
-│   ├── build.bat  (563 B)
+│   ├── build.bat  (578 B)
 │   ├── deploy.bat  (190 B)
-│   ├── dev.bat  (558 B)
+│   ├── dev.bat  (573 B)
 │   ├── git-commit.bat  (167 B)
 │   ├── git-pull.bat  (53 B)
 │   ├── monitor.bat  (308 B)
@@ -3454,7 +3455,7 @@ zishiku/
 │   ├── review.bat  (97 B)
 │   ├── shots.mjs  (1838 B)
 │   ├── smoke.mjs  (7257 B)
-│   ├── test.bat  (561 B)
+│   ├── test.bat  (576 B)
 │   ├── tools.ps1  (16528 B)
 │   ├── tree.bat  (95 B)
 │   ├── validate-data.mjs  (1751 B)
@@ -3489,7 +3490,7 @@ zishiku/
 ├── index.html  (530 B)
 ├── package.json  (1210 B)
 ├── package-lock.json  (200805 B)
-├── README.md  (3630 B)
+├── README.md  (3950 B)
 ├── tsconfig.json  (580 B)
 └── vite.config.ts  (652 B)
 ```
