@@ -1,6 +1,6 @@
 # 工程结构树
 
-> 本文件由 `scripts\tree.bat` 生成（最近生成：2026-12-09 22:11），**不要手改**。目录有变动就重新生成一次。
+> 本文件由 `scripts\tree.bat` 生成（最近生成：2026-12-09 22:12），**不要手改**。目录有变动就重新生成一次。
 >
 > 结构指纹：7950c36ea68b840b
 
@@ -36,7 +36,7 @@ zishiku/
 │   │   ├── REMEDIATION-2026-12-09-01.md  (8571 B)
 │   │   ├── REMEDIATION-RECEIPT-2026-12-09-01.md  (8375 B)
 │   │   ├── REVIEW-LOG.md  (7872 B)
-│   │   └── VERIFICATION-2026-12-09-01.md  (6213 B)
+│   │   └── VERIFICATION-2026-12-09-01.md  (6251 B)
 │   ├── README.md  (2227 B)
 │   ├── REVIEW-STANDARD.md  (3525 B)
 ├── manifests/  (1 files)
