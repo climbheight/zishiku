@@ -114,3 +114,18 @@
 - [WARN] S8 文件清单已变化（当前 7950c36ea68b840b），重跑 scripts\tree.bat
 
 
+## 2026-12-09 22:04  GREEN
+
+- 新增 0 / 修改 6 / 删除 0
+- 改动：docs\reviews\REMEDIATION-RECEIPT-2026-12-09-01.md、docs\reviews\REVIEW-LOG.md、docs\STRUCTURE.md、scripts\README.md、scripts\tools.ps1、tests\domain\filter.test.ts
+
+
+
+## 2026-12-09 22:15  D1 关闭（老板拍板）
+
+- 关闭依据：① 原站文案版权归老板本人所有；② 本项目为本地测试用途，不对外商业交付。
+- 动作：复核结论 §8 落关闭记录；正文「存在未决版权项」标注移除；整改单 REMEDIATION-2026-12-09-01 作为历史签发件保留原文。
+- 数据：poses.json 2383BF449FA8 / costumes.json 2CEE954FB700，关闭前后哈希一致，按老板指示保持原样不动。
+- O2-O4 复核：构建方已闭环（monitor 登记命令表、tree 仅在指纹变化时写盘、排序用例改显式期望序列）；本人复跑 verify GREEN（FAIL 0 / WARN 0）、test exit 0（3 文件 28 用例）。
+- 提交：VERIFICATION-2026-12-09-01 / REVIEW-LOG / STRUCTURE 三份文档。
+
