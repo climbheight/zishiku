@@ -51,6 +51,25 @@ try {
   const cards = page.locator('article');
   check('首屏渲染出卡片', (await cards.count()) >= 8, `cards=${await cards.count()}`);
 
+  // 缩略图：读本地 assets/source/thumbs 的 webp，且真的解码成功（naturalWidth > 0）
+  try {
+    await page.waitForFunction(
+      () => {
+        const img = document.querySelector('article img');
+        return img instanceof HTMLImageElement && img.naturalWidth > 0;
+      },
+      { timeout: 5000 },
+    );
+  } catch {
+    /* 落到断言里报错 */
+  }
+  const cardImg = await cards.first().locator('img').first().evaluate((el) => ({ src: el.currentSrc, w: el.naturalWidth }));
+  check(
+    '首卡缩略图加载成功',
+    cardImg.w > 0 && cardImg.src.includes('/assets/source/thumbs/poses/'),
+    `${cardImg.src} w=${cardImg.w}`,
+  );
+
   // 详情抽屉
   const firstCard = cards.first();
   const firstLabel = (await firstCard.locator('button[aria-label^="查看"]').getAttribute('aria-label')) ?? '';
@@ -60,6 +79,23 @@ try {
   check('抽屉打开', await dlg.isVisible());
   check('抽屉含中文提示词区', await dlg.locator('h3:has-text("中文提示词")').count() > 0);
   check('抽屉标题含条目编号', (await dlg.innerText()).includes(firstLabel.replace(/^查看\s*|\s*详情$/g, '').slice(0, 2)));
+
+  // 详情原图：读 assets/source/raw 的 PNG，切换角度后 src 跟着换且仍能解码
+  const detailImgStat = () =>
+    dlg.locator('img').first().evaluate((el) => ({ src: el.currentSrc, w: el.naturalWidth }));
+  try {
+    await page.waitForFunction(
+      () => {
+        const img = document.querySelector('[role="dialog"] img');
+        return img instanceof HTMLImageElement && img.naturalWidth > 0;
+      },
+      { timeout: 5000 },
+    );
+  } catch {
+    /* 落到下面的断言里报错 */
+  }
+  const d0 = await detailImgStat();
+  check('抽屉原图加载成功', d0.w > 0 && d0.src.includes('/assets/source/raw/'), `${d0.src} w=${d0.w}`);
 
   // 角度切换：一张卡固定 5 个角度 chip
   const stack = dlg.locator('button[aria-pressed]');
@@ -71,6 +107,20 @@ try {
     await angleChips.nth(1).click();
     check('切到第 2 个角度后选中', (await angleChips.nth(1).getAttribute('aria-pressed')) === 'true');
     check('第 1 个角度取消选中', (await angleChips.nth(0).getAttribute('aria-pressed')) === 'false');
+    try {
+      await page.waitForFunction(
+        (prev) => {
+          const img = document.querySelector('[role="dialog"] img');
+          return img instanceof HTMLImageElement && img.naturalWidth > 0 && img.currentSrc !== prev;
+        },
+        d0.src,
+        { timeout: 5000 },
+      );
+    } catch {
+      /* 落到断言 */
+    }
+    const d1 = await detailImgStat();
+    check('切角度后原图换图并加载', d1.w > 0 && d1.src !== d0.src && d1.src.includes('/assets/source/raw/'), `${d1.src} w=${d1.w}`);
   }
 
   // 复制按钮存在（不真正断言剪贴板内容，headless 权限不稳定）
@@ -133,6 +183,8 @@ try {
   check('服装栏目 1407 项', c6.total === 1407, JSON.stringify(c6));
   const costumeLabel = await cards.first().innerText();
   check('服装卡片有内容', costumeLabel.length > 0, costumeLabel.slice(0, 30));
+  const costumeImg = await cards.first().locator('img').first().evaluate((el) => ({ src: el.currentSrc, w: el.naturalWidth }));
+  check('服装首卡缩略图加载成功', costumeImg.w > 0 && costumeImg.src.includes('/assets/source/thumbs/costumes/'), `${costumeImg.src} w=${costumeImg.w}`);
 
   // 严格模式下的虚拟列表：滚动到底不报错
   await page.locator('div.overflow-y-auto').first().evaluate((el) => { el.scrollTop = el.scrollHeight * 0.5; });

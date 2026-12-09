@@ -4,6 +4,8 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import type { CatalogItem } from '@/domain/schema';
 import { cn } from '@/lib/utils';
+import { assetCandidates } from '@/domain/asset';
+import { ASSET_MODE } from '@/lib/asset-mode';
 
 type Props = {
   item: CatalogItem | null;
@@ -17,11 +19,17 @@ type Props = {
 
 export function DetailDrawer({ item, open, onOpenChange, favorite, trayed, onFavorite, onTray }: Props) {
   const [angleIdx, setAngleIdx] = useState(0);
+  const [srcIdx, setSrcIdx] = useState(0);
   const [copied, setCopied] = useState<'zh' | 'en' | null>(null);
 
+  // 换素材或切角度都从头试图；失败则沿兜底链下探，走完回落渐变占位
   useEffect(() => {
     setAngleIdx(0);
+    setSrcIdx(0);
   }, [item]);
+  useEffect(() => {
+    setSrcIdx(0);
+  }, [angleIdx]);
 
   if (!item) return null;
 
@@ -30,6 +38,10 @@ export function DetailDrawer({ item, open, onOpenChange, favorite, trayed, onFav
   const title = isPose ? item.line : item.ti;
   const angles = isPose ? item.angles : [];
   const activeAngle = angles[angleIdx] ?? null;
+  // 详情看原图：开发期读 assets/source/raw 的 PNG，构建期回落 public/img 的 webp
+  const candidates = assetCandidates(item, 'raw', angleIdx, ASSET_MODE);
+  const src = candidates[Math.min(srcIdx, candidates.length - 1)];
+  const showPlaceholder = srcIdx >= candidates.length;
 
   async function copy(text: string, which: 'zh' | 'en') {
     try {
@@ -75,12 +87,36 @@ export function DetailDrawer({ item, open, onOpenChange, favorite, trayed, onFav
           className="relative mx-5 mb-3 overflow-hidden rounded-[var(--r)]"
           style={{ aspectRatio: '4 / 5', background: `linear-gradient(155deg, ${item.catColor}, var(--bg))` }}
         >
-          <div className="absolute inset-0 flex flex-col justify-end p-4">
-            <span className="text-[26px] font-semibold leading-none text-[var(--bg)]">{label}</span>
-            <span className="mt-1 text-[12px] text-[var(--bg)] opacity-80">
-              {isPose ? `${title}${activeAngle ? ` · ${activeAngle.zh}` : ''}` : item.cat}
-            </span>
-          </div>
+          {showPlaceholder ? (
+            <div className="absolute inset-0 flex flex-col justify-end p-4">
+              <span className="text-[26px] font-semibold leading-none text-[var(--bg)]">{label}</span>
+              <span className="mt-1 text-[12px] text-[var(--bg)] opacity-80">
+                {isPose ? `${title}${activeAngle ? ` · ${activeAngle.zh}` : ''}` : item.cat}
+              </span>
+            </div>
+          ) : (
+            <>
+              <img
+                key={src}
+                src={src}
+                alt={`${label} ${title}${activeAngle ? ` ${activeAngle.zh}` : ''}`}
+                decoding="async"
+                draggable={false}
+                onError={() => setSrcIdx((i) => i + 1)}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <span
+                aria-hidden
+                className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/45 to-transparent"
+              />
+              <span
+                aria-hidden
+                className="absolute bottom-3 left-4 select-none text-[12px] font-medium text-white/90 drop-shadow"
+              >
+                {activeAngle ? activeAngle.zh : item.cat}
+              </span>
+            </>
+          )}
         </div>
 
         {isPose && angles.length > 0 ? (
