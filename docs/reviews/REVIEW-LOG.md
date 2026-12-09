@@ -129,3 +129,71 @@
 - O2-O4 复核：构建方已闭环（monitor 登记命令表、tree 仅在指纹变化时写盘、排序用例改显式期望序列）；本人复跑 verify GREEN（FAIL 0 / WARN 0）、test exit 0（3 文件 28 用例）。
 - 提交：VERIFICATION-2026-12-09-01 / REVIEW-LOG / STRUCTURE 三份文档。
 
+## 2026-12-09 22:14  GREEN
+
+- 新增 0 / 修改 3 / 删除 0
+- 改动：docs\reviews\REVIEW-LOG.md、docs\reviews\VERIFICATION-2026-12-09-01.md、docs\STRUCTURE.md
+
+
+## 2026-12-09 22:24  GREEN
+
+- 新增 0 / 修改 1 / 删除 0
+- 改动：docs\reviews\REVIEW-LOG.md
+
+
+## 2026-12-09 22:34  YELLOW
+
+- 新增 501 / 修改 6 / 删除 0
+- 新增：assets\source\raw\costumes\AUT-0096_cover.png、assets\source\raw\costumes\LNG-0065_cover.png、assets\source\raw\costumes\SPR-0001_cover.png、assets\source\raw\costumes\SUM-0229_cover.png、assets\source\raw\costumes\WIN-0132_cover.png、assets\source\raw\poses\full_sexy_P018_front.png、assets\source\raw\poses\full_sexy_P075_tq.png、assets\source\raw\poses\full_single_P001_front.png
+- 改动：docs\reviews\REVIEW-LOG.md、package.json、scripts\README.md、scripts\smoke.mjs、src\features\catalog\CatalogCard.tsx、src\features\catalog\DetailDrawer.tsx
+- [WARN] S8 文件清单已变化（当前 690f2a549bd10e4e），重跑 scripts\tree.bat
+
+
+## 2026-12-09 22:44  YELLOW
+
+- 新增 773 / 修改 2 / 删除 0
+- 新增：assets\source\raw\poses\full_sexy_P001_front.png、assets\source\raw\poses\full_sexy_P001_high.png、assets\source\raw\poses\full_sexy_P001_low.png、assets\source\raw\poses\full_sexy_P001_side.png、assets\source\raw\poses\full_sexy_P001_tq.png、assets\source\raw\poses\full_sexy_P002_front.png、assets\source\raw\poses\full_sexy_P002_high.png、assets\source\raw\poses\full_sexy_P002_low.png
+- 改动：docs\reviews\REVIEW-LOG.md、README.md
+- [WARN] S8 文件清单已变化（当前 4d62ad9f795264b5），重跑 scripts\tree.bat
+
+
+## 2026-12-09 22:54  YELLOW
+
+- 新增 736 / 修改 1 / 删除 0
+- 新增：assets\source\raw\poses\full_sexy_P020_low.png、assets\source\raw\poses\full_sexy_P027_side.png、assets\source\raw\poses\full_sexy_P028_low.png、assets\source\raw\poses\full_sexy_P029_front.png、assets\source\raw\poses\full_sexy_P029_high.png、assets\source\raw\poses\full_sexy_P029_low.png、assets\source\raw\poses\full_sexy_P029_side.png、assets\source\raw\poses\full_sexy_P029_tq.png
+- 改动：docs\reviews\REVIEW-LOG.md
+- [WARN] S8 文件清单已变化（当前 03424f84c6764935），重跑 scripts\tree.bat
+
+
+## 2026-12-09 23:05  YELLOW
+
+- 新增 635 / 修改 1 / 删除 0
+- 新增：assets\source\raw\poses\pair60_P001_front.png、assets\source\raw\poses\pair60_P001_high.png、assets\source\raw\poses\pair60_P001_low.png、assets\source\raw\poses\pair60_P001_side.png、assets\source\raw\poses\pair60_P001_tq.png、assets\source\raw\poses\pair60_P002_front.png、assets\source\raw\poses\pair60_P002_high.png、assets\source\raw\poses\pair60_P002_low.png
+- 改动：docs\reviews\REVIEW-LOG.md
+- [WARN] S8 文件清单已变化（当前 29afd5658d0b1269），重跑 scripts\tree.bat
+
+
+## 2026-12-09 23:15  YELLOW
+
+- 新增 1116 / 修改 4 / 删除 0
+- 新增：assets\source\raw\costumes\SPR-0002_cover.png、assets\source\raw\costumes\SPR-0003_cover.png、assets\source\raw\costumes\SPR-0004_cover.png、assets\source\raw\costumes\SPR-0005_cover.png、assets\source\raw\costumes\SPR-0006_cover.png、assets\source\raw\costumes\SPR-0007_cover.png、assets\source\raw\costumes\SPR-0008_cover.png、assets\source\raw\costumes\SPR-0009_cover.png
+- 改动：assets\source\raw\costumes\SPR-0001_cover.png、assets\source\thumbs\costumes\SPR-0001_cover.webp、docs\reviews\REVIEW-LOG.md、scripts\download-assets.mjs
+- [WARN] S8 文件清单已变化（当前 27a83a930f11d3d8），重跑 scripts\tree.bat
+
+
+
+## 2026-12-09 23:19  决策落盘：D2 关闭 + 对外交付授权门禁（待转达）
+
+- 老板定调：图片与文案授权均已具备（老板方持有）；规则可微调；**对外面向用户前必须走授权复核并留证**。D2 据此关闭，不再逐条索证。
+- 决策记录：docs/reviews/DECISION-2026-12-09-02.md（N1–N4 四条待构建方执行项、边界与转达时机）。
+- 转达时机：构建任务本轮（2846 张素材下载 → manifest 落条目 → build 全链）结束后转达，避免中途改规则打断在途下载。
+- 审查方边界：不改构建方文件、不写 manifest、不动 public/data；只做 N1–N4 的复核取证。
+
+## 2026-12-09 23:26  YELLOW
+
+- 新增 1937 / 修改 1 / 删除 0
+- 新增：assets\source\raw\costumes\AUT-0001_cover.png、assets\source\raw\costumes\AUT-0003_cover.png、assets\source\raw\costumes\AUT-0004_cover.png、assets\source\raw\costumes\AUT-0005_cover.png、assets\source\raw\costumes\AUT-0006_cover.png、assets\source\raw\costumes\AUT-0007_cover.png、assets\source\raw\costumes\AUT-0008_cover.png、assets\source\raw\costumes\AUT-0009_cover.png
+- 改动：docs\reviews\REVIEW-LOG.md
+- [WARN] S8 文件清单已变化（当前 642fda208aaceb06），重跑 scripts\tree.bat
+
+
