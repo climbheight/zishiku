@@ -1,14 +1,14 @@
 # 工程结构树
 
-> 本文件由 `scripts\tree.bat` 生成（最近生成：2026-12-09 21:00），**不要手改**。目录有变动就重新生成一次。
+> 本文件由 `scripts\tree.bat` 生成（最近生成：2026-12-09 21:03），**不要手改**。目录有变动就重新生成一次。
 >
-> 结构指纹：fea45ffa3bc5c54d
+> 结构指纹：627bddd4a4db0be7
 
 ## 1. 目录树
 
 ```text
 zishiku/
-├── docs/  (11 files)
+├── docs/  (14 files)
 │   ├── api/  (1 files)
 │   │   └── data-contract.md  (3093 B)
 │   ├── architecture/  (5 files)
@@ -23,7 +23,11 @@ zishiku/
 │   │   └── user-flow.md  (2726 B)
 │   ├── db/  (1 files)
 │   │   └── local-data-model.md  (2258 B)
-│   └── STRUCTURE.md  (3546 B)
+│   ├── reviews/  (1 files)
+│   │   └── REVIEW-LOG.md  (787 B)
+│   ├── README.md  (2227 B)
+│   ├── REVIEW-STANDARD.md  (3530 B)
+│   └── STRUCTURE.md  (3626 B)
 ├── public/  (2 files)
 │   └── data/  (2 files)
 │       ├── costumes.json  (595774 B)
@@ -33,15 +37,17 @@ zishiku/
 │       ├── assets/  (30 files)
 │       ├── pages/  (2 files)
 │       └── README.md  (3754 B)
-├── scripts/  (11 files)
+├── scripts/  (15 files)
 │   ├── build.bat  (183 B)
 │   ├── deploy.bat  (190 B)
 │   ├── dev.bat  (186 B)
 │   ├── git-commit.bat  (167 B)
 │   ├── git-pull.bat  (53 B)
+│   ├── README.md  (1696 B)
 │   ├── review.bat  (97 B)
+│   ├── smoke.mjs  (6709 B)
 │   ├── test.bat  (182 B)
-│   ├── tools.ps1  (15188 B)
+│   ├── tools.ps1  (16528 B)
 │   ├── tree.bat  (95 B)
 │   ├── validate-data.mjs  (1751 B)
 │   └── verify.bat  (97 B)
@@ -64,10 +70,13 @@ zishiku/
 │   │   └── tokens.css  (1998 B)
 │   └── main.tsx  (247 B)
 ├── tests/  (0 files)
-├── .gitignore  (96 B)
+├── .dev.err  (341 B)
+├── .dev.log  (54 B)
+├── .gitignore  (332 B)
 ├── index.html  (465 B)
 ├── package.json  (972 B)
 ├── package-lock.json  (181516 B)
+├── README.md  (2875 B)
 ├── tsconfig.json  (580 B)
 └── vite.config.ts  (418 B)
 ```

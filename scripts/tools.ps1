@@ -211,6 +211,25 @@ function Invoke-Verify {
         else { Add-Result 'PASS' 'S8' '结构树与磁盘一致' }
     }
 
+    # S9 测试基座是否存在
+    $tests = Join-Path $script:Root 'tests'
+    $testFiles = @(Get-ChildItem -LiteralPath $tests -Recurse -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -match '\.(test|spec)\.(ts|tsx|js|jsx|py)$' })
+    if ($testFiles.Count -gt 0) { Add-Result 'PASS' 'S9' ('测试文件 ' + $testFiles.Count + ' 个') }
+    else { Add-Result 'WARN' 'S9' 'tests 下没有测试文件：核心纯逻辑必须有测试' }
+
+    # S10 文档承诺的 npm 脚本是否存在
+    $pkgFile = Join-Path $script:Root 'package.json'
+    if (Test-Path $pkgFile) {
+        $declared = @((Get-Content -LiteralPath $pkgFile -Raw -Encoding UTF8 | ConvertFrom-Json).scripts.PSObject.Properties.Name)
+        $docRefs = @(Get-ChildItem -LiteralPath (Join-Path $script:Root 'docs') -Recurse -File -Filter *.md -ErrorAction SilentlyContinue |
+            Select-String -Pattern 'npm run ([a-zA-Z0-9:_-]+)' -AllMatches |
+            ForEach-Object { $_.Matches } | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+        $missing = @($docRefs | Where-Object { $declared -notcontains $_ })
+        if ($missing.Count -eq 0) { Add-Result 'PASS' 'S10' '文档提到的 npm 脚本均已定义' }
+        else { Add-Result 'FAIL' 'S10' ('文档承诺但 package.json 没有：' + ($missing -join ', ')) }
+    }
+
     $fail = @($results | Where-Object { $_.Level -eq 'FAIL' })
     $warn = @($results | Where-Object { $_.Level -eq 'WARN' })
     $verdict = if ($fail.Count -gt 0) { 'RED' } elseif ($warn.Count -gt 0) { 'YELLOW' } else { 'GREEN' }

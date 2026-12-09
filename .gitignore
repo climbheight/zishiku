@@ -13,3 +13,10 @@ scripts/.cache/
 # 逆向证据：只读留档，不进交付包也不进版本库
 reference/
 
+
+# 运行期日志与临时文件（不入库）
+*.log
+*.err
+.dev.*
+*.tmp
+
