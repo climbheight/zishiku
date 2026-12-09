@@ -1,8 +1,8 @@
 # 工程结构树
 
-> 本文件由 `scripts\tree.bat` 生成（最近生成：2026-12-09 21:47），**不要手改**。目录有变动就重新生成一次。
+> 本文件由 `scripts\tree.bat` 生成（最近生成：2026-12-09 21:56），**不要手改**。目录有变动就重新生成一次。
 >
-> 结构指纹：29485f2a5e92d19a
+> 结构指纹：7950c36ea68b840b
 
 ## 1. 目录树
 
@@ -11,7 +11,7 @@ zishiku/
 ├── assets/  (1 files)
 │   └── source/  (1 files)
 │       └── .gitkeep  (0 B)
-├── docs/  (21 files)
+├── docs/  (22 files)
 │   ├── api/  (1 files)
 │   │   └── data-contract.md  (3093 B)
 │   ├── architecture/  (6 files)
@@ -32,13 +32,13 @@ zishiku/
 │   │   └── user-flow.md  (2711 B)
 │   ├── db/  (1 files)
 │   │   └── local-data-model.md  (2258 B)
-│   ├── reviews/  (3 files)
+│   ├── reviews/  (4 files)
 │   │   ├── REMEDIATION-2026-12-09-01.md  (8571 B)
-│   │   ├── REMEDIATION-RECEIPT-2026-12-09-01.md  (5376 B)
-│   │   └── REVIEW-LOG.md  (5032 B)
+│   │   ├── REMEDIATION-RECEIPT-2026-12-09-01.md  (8375 B)
+│   │   ├── REVIEW-LOG.md  (6843 B)
+│   │   └── VERIFICATION-2026-12-09-01.md  (5218 B)
 │   ├── README.md  (2227 B)
 │   ├── REVIEW-STANDARD.md  (3525 B)
-│   └── STRUCTURE.md  (199934 B)
 ├── manifests/  (1 files)
 │   └── assets.json  (268 B)
 ├── public/  (3393 files)
@@ -3442,7 +3442,7 @@ zishiku/
 │       ├── assets/  (30 files)
 │       ├── pages/  (2 files)
 │       └── README.md  (3754 B)
-├── scripts/  (25 files)
+├── scripts/  (28 files)
 │   ├── assets-build.mjs  (10360 B)
 │   ├── build.bat  (578 B)
 │   ├── deploy.bat  (190 B)
@@ -3451,12 +3451,12 @@ zishiku/
 │   ├── git-pull.bat  (53 B)
 │   ├── monitor.bat  (308 B)
 │   ├── monitor.ps1  (9751 B)
-│   ├── README.md  (2571 B)
+│   ├── README.md  (2949 B)
 │   ├── review.bat  (97 B)
 │   ├── shots.mjs  (1838 B)
 │   ├── smoke.mjs  (7257 B)
 │   ├── test.bat  (576 B)
-│   ├── tools.ps1  (16528 B)
+│   ├── tools.ps1  (17481 B)
 │   ├── tree.bat  (95 B)
 │   ├── validate-data.mjs  (1751 B)
 │   ├── verify.bat  (97 B)
@@ -3484,7 +3484,7 @@ zishiku/
 ├── tests/  (3 files)
 │   └── domain/  (3 files)
 │       ├── favorites.test.ts  (1375 B)
-│       ├── filter.test.ts  (3965 B)
+│       ├── filter.test.ts  (4113 B)
 │       └── schema.test.ts  (2164 B)
 ├── .gitignore  (535 B)
 ├── index.html  (530 B)

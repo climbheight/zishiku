@@ -24,6 +24,7 @@ $script:Root = Split-Path -Parent $PSScriptRoot
 $script:IgnoreDirs = @('node_modules', '.git', 'dist', 'build', '.venv', '__pycache__', '.cache', 'tmp', '.next', 'coverage')
 $script:StateFile = Join-Path $PSScriptRoot '.cache\review-state.json'
 $script:LogFile = Join-Path $script:Root 'docs\reviews\REVIEW-LOG.md'
+$script:TreeSelf = Join-Path $script:Root 'docs\STRUCTURE.md'
 
 # 顶层目录职责表：既是 tree 的注释，也是 verify 的判定依据
 $script:LayerMap = @{
@@ -75,6 +76,8 @@ function Write-TreeLevel {
     $list = @($Items)
     for ($i = 0; $i -lt $list.Count; $i++) {
         $item = $list[$i]
+        # 结构树文件自身不入树：否则文件长度变化会让正文每次都不同，永远写不完
+        if (-not $item.PSIsContainer -and $item.FullName -eq $script:TreeSelf) { continue }
         $isLast = ($i -eq $list.Count - 1)
         $branch = if ($isLast) { '└── ' } else { '├── ' }
         $childPrefix = if ($isLast) { '    ' } else { '│   ' }
@@ -98,13 +101,14 @@ function Write-TreeLevel {
 
 function Invoke-Tree {
     $tree = Format-Tree
-    $now = Get-Date -Format 'yyyy-MM-dd HH:mm'
+    $fingerprint = Get-StructureFingerprint
+    $marker = '__TREE_GENERATED_AT__'
     $md = New-Object System.Text.StringBuilder
     [void]$md.AppendLine('# 工程结构树')
     [void]$md.AppendLine('')
-    [void]$md.AppendLine('> 本文件由 `scripts\tree.bat` 生成（最近生成：' + $now + '），**不要手改**。目录有变动就重新生成一次。')
+    [void]$md.AppendLine('> 本文件由 `scripts\tree.bat` 生成（最近生成：' + $marker + '），**不要手改**。目录有变动就重新生成一次。')
     [void]$md.AppendLine('>')
-    [void]$md.AppendLine('> 结构指纹：' + (Get-StructureFingerprint))
+    [void]$md.AppendLine('> 结构指纹：' + $fingerprint)
     [void]$md.AppendLine('')
     [void]$md.AppendLine('## 1. 目录树')
     [void]$md.AppendLine('')
@@ -128,8 +132,21 @@ function Invoke-Tree {
     [void]$md.AppendLine('- 单个提交只做一件事；改结构必须同时更新本文件。')
     $out = Join-Path $script:Root 'docs\STRUCTURE.md'
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $out) | Out-Null
-    [System.IO.File]::WriteAllText($out, $md.ToString(), (New-Object System.Text.UTF8Encoding($false)))
-    Write-Host ('[tree] written: ' + $out) -ForegroundColor Green
+
+    # 指纹 + 正文都没变就不落盘，避免每次 tree 都产生时间戳 diff
+    $nextBody = $md.ToString()
+    if (Test-Path $out) {
+        $existing = [System.IO.File]::ReadAllText($out, [System.Text.Encoding]::UTF8)
+        $existingBody = [regex]::Replace($existing, '（最近生成：[^）]*）', '（最近生成：' + $marker + '）')
+        if ($existingBody -eq $nextBody) {
+            Write-Host ('[tree] unchanged: fingerprint ' + $fingerprint + '，未重写文件') -ForegroundColor DarkGreen
+            return
+        }
+    }
+
+    $now = Get-Date -Format 'yyyy-MM-dd HH:mm'
+    [System.IO.File]::WriteAllText($out, $nextBody.Replace($marker, $now), (New-Object System.Text.UTF8Encoding($false)))
+    Write-Host ('[tree] written: ' + $out + ' (fingerprint ' + $fingerprint + ')') -ForegroundColor Green
 }
 
 function Test-DocsFour {

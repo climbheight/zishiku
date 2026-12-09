@@ -7,6 +7,7 @@
 | `tree.bat` | 生成 `docs/STRUCTURE.md`（目录树 + 分层职责 + 结构指纹） | 目录有增删后跑一次 |
 | `verify.bat` | 按 `docs/REVIEW-STANDARD.md` A 节做结构体检，红/黄/绿 | `verify.bat`，红灯返回 exit 1 |
 | `review.bat` | 轻审：对比上次快照，列新增/改动/删除，追加一条 `docs/reviews/REVIEW-LOG.md` | 每 10 分钟由计划任务调用 |
+| `monitor.bat` / `monitor.ps1` | **只读**终端与工程状态监测：枚举窗口位置、关键进程、5177 端口、开发日志尾部、git 状态、dist/tests 信号，输出快照到 `scripts\.cache\monitor\snapshot.json`。**不注入键鼠输入、不杀进程、不改工程文件** | `monitor.bat` 单次；`monitor.bat -Watch -IntervalSeconds 20` 持续监测 |
 | `dev.bat` | `npm run dev`，输出落 `scripts\.cache\logs\dev-<时间戳>.log` | `dev.bat` |
 | `build.bat` | `npm run build`（assets:build → tsc → vite → verify），输出落 `.cache\logs\build-*.log` | `build.bat` |
 | `test.bat` | `npm run test`（vitest run，`tests/domain` 纯逻辑用例），输出落 `.cache\logs\test-*.log` | `test.bat` |
