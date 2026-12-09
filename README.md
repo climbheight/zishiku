@@ -20,6 +20,7 @@
 ```powershell
 npm install            # 依赖装在项目内，不落 C 盘
 npm run dev            # 开发服务器（默认 5173，被占则顺延）
+npm run assets:download  # 抓原站 o/t 两档图到 assets/source（本地开发用，不入库）；-- --limit 10 可小批量
 npm run assets:build   # 按 manifests/assets.json 的 license 门槛产出 public/img（webp + 缩略 + 占位）
 npm run build          # assets:build → tsc --noEmit → vite build → verify → dist/
 npm run preview        # 预览生产包
@@ -45,18 +46,19 @@ npm run smoke          # UI 交互冒烟（先 npm run dev，默认打 http://lo
 | `src/styles/` | 设计令牌与全局样式 |
 | `public/data/` | 运行时数据（`poses.json` 288 行 → 288 张卡，`costumes.json` 1,407 条） |
 | `docs/` | 需求、架构、接口、数据模型与验证记录 |
-| `scripts/` | `validate-data.mjs`、`smoke.mjs`、`shots.mjs` |
+| `scripts/` | 工具链：`download-assets.mjs`、`assets-build.mjs`、`verify.mjs`、`validate-data.mjs`、`smoke.mjs`、`shots.mjs`（命令表见 `scripts/README.md`） |
 | `reference/` | **逆向证据，只读，不进交付包** |
 
 ## 数据与版权边界
 
-- `public/data/*.json` 为结构化条目数据（字段契约见 `docs/api/data-contract.md`）。
-- 原站图片资源（`https://pwimg.0vo.pro`）**一律不搬运**；`reference/site-capture/` 只作证据留档，不参与构建，也不得被 `src`、`public` 引用。
+- `public/data/*.json` 为结构化条目数据（字段契约见 `docs/api/data-contract.md`），文案归老板所有，不再改写。
+- 原站图片只留在 `assets/source`（本地开发缓存，已 gitignore）：列表读 `thumbs` 的 webp 缩略，详情读 `raw` 的 PNG 原图。
+- 构建产物不引用原站外链：`public/img` 由 `assets:build` 产出（当前无 license 归类的图先落占位），`verify` 仍会拦 `pwimg.0vo.pro`。
 - 不做内容分级（老板 2026-12-09 决策）：全量可见，分类只作筛选维度；如需收敛，在数据层加白名单裁剪，不改组件。
 
 ## 已知边界
 
-- 封面仍用分类色渐变占位；素材管线已能产出 webp（`public/img`，构建产物不入库），卡片接图的渲染切换安排在下一期。
+- 构建产物仍为占位：`manifests/assets.json` 待老板拍板 license 归类后才写 `licenseRef/author`，在那之前 `assets:build` 不跑 `--strict`；开发期（dev）看的是 `assets/source` 真图。
 - 姿势粒度：288 张单卡（一行一卡），卡内 5 角度可切换；暂不按 `no` 聚合（无图源时聚合无视觉增益）。
 - 原站导出、对比、无限画布等模块不在本轮范围（tabs 中标灰）。
 

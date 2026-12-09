@@ -33,7 +33,7 @@ npm run smoke
 - 注意：Vite 默认只监听 IPv6 时，`http://127.0.0.1:5177` 会连不上，用 `localhost` 或 `[::1]`。
 - 退出码非 0 即视为失败；失败时落 `.smoke-fail.png`。
 
-最近一次结果：**25/25 通过**（总数 288 全可见 · 抽屉/5 角度 · 收藏 · 搜索 32 · chips 29 · 只看收藏 1 · dark · 无分级按钮 · 服装 1407 · 滚动中段 40 卡 · 零运行时报错）。
+最近一次结果：**29/29 通过**（总数 288 全可见 · 抽屉/5 角度 · 收藏 · 搜索 32 · chips 29 · 只看收藏 1 · dark · 无分级按钮 · 服装 1407 · 滚动中段 40 卡 · 零运行时报错 · 姿势/服装缩略图解码成功 · 详情原图解码成功 · 切角度换图）。
 
 ## 3. 覆盖到的关键路径
 
@@ -48,12 +48,29 @@ npm run smoke
 | 主题 | `documentElement.dataset.theme === 'dark'` |
 | 内容分级 | 顶栏不存在「内容分级」按钮（按决策已移除） |
 | 栏目切换 | 服装总数 = 1,407，卡片有标题 |
+| 真图-列表 | 首卡 `<img>` 解码成功（`naturalWidth=300`）且 `currentSrc` 指向 `/assets/source/thumbs/poses/`；服装首卡同理指向 `thumbs/costumes` |
+| 真图-详情 | 抽屉 `<img>` 解码成功（`naturalWidth=900`）且指向 `/assets/source/raw/poses/`；切到「俯拍」后 `currentSrc` 变为 `_high` 且仍解码成功 |
 | 虚拟滚动 | 滚到中段仍有卡片渲染（无空白） |
 | 运行时 | 无 `pageerror`、无 console error（含 404） |
 
 ## 4. 未覆盖 / 已知缺口
 
-- 单元测试（`tests/`）为空，service 的分组、筛选、排序逻辑目前只被冒烟间接覆盖。
 - 未验证 < 768px 移动端布局与触屏手势。
 - 剪贴板内容未断言（headless 权限不稳定，只断言复制入口存在）。
-- 真图接入后需补：图片加载失败兜底、外链断言（`dist` 内不得出现 `pwimg.0vo.pro`）。
+- 构建产物（dist）仍用 `public/img` 占位：manifest 尚未写入 license 条目，见 `DECISION-2026-12-09-02.md` 的 N1–N4。
+- 图片失败兜底只做了代码路径（`onError` → 渐变占位），未在自动化里造 404 反例。
+
+## 5. 真图下载与接入（2026-12-09）
+
+```powershell
+npm run assets:download          # 全量：o/t 两档
+npm run assets:download -- --limit 10 --tag batch   # 小批量
+```
+
+- 结果：**5,692 个文件 / 1,990.15 MB / 缺失 0**。
+  - poses：`o` PNG 1,439 张（637.6 MB，avg 453.7 KB）、`t` webp 1,439 张（11.7 MB，avg 8.3 KB）
+  - costumes：`o` PNG 1,407 张（1,331.1 MB，avg 968.7 KB）、`t` webp 1,407 张（9.8 MB，avg 7.1 KB）
+- 文件头复核：5,692/5,692 全部合法（PNG `89504E47`、WebP `RIFF…WEBP`），0 字节 / 坏头 0 个。
+- 命名：`assets/source/raw/{poses,costumes}/<id>_<token>.png`、`assets/source/thumbs/.../<id>_<token>.webp`；token 用管线同一套（斜侧 = `tq`），服装 = `cover`。
+- 限速策略：4 路并发，每路请求间隔 800ms；单请求 30s 超时；失败重试 3 次。中途曾因无超时挂死（2,640/5,692 停止增长），补 `AbortSignal.timeout(30_000)` 后重启续传，已下载文件自动跳过。
+- 前端接入：`src/domain/asset.ts` 管路径（纯函数，8 条单测），`CatalogCard` 读 thumbs、`DetailDrawer` 读 raw，`onError` 回落分类色渐变；dev 读 `assets/source`，build 读 `public/img`。
