@@ -156,9 +156,13 @@ function existingOk(path, kind) {
   }
 }
 
-/** @brief 单次请求；返回 { status, buf }，网络错误抛出 */
+/** @brief 单次请求；返回 { status, buf }，网络错误抛出。30s 硬超时，避免连接挂死把整路阻塞 */
 async function fetchOnce(url) {
-  const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'image/avif,image/webp,image/png,*/*' }, redirect: 'follow' });
+  const res = await fetch(url, {
+    headers: { 'user-agent': UA, accept: 'image/avif,image/webp,image/png,*/*' },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(30_000),
+  });
   if (res.status !== 200) {
     await res.arrayBuffer().catch(() => {});
     return { status: res.status, buf: null };
