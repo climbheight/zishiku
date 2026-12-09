@@ -7,9 +7,14 @@
 | `tree.bat` | 生成 `docs/STRUCTURE.md`（目录树 + 分层职责 + 结构指纹） | 目录有增删后跑一次 |
 | `verify.bat` | 按 `docs/REVIEW-STANDARD.md` A 节做结构体检，红/黄/绿 | `verify.bat`，红灯返回 exit 1 |
 | `review.bat` | 轻审：对比上次快照，列新增/改动/删除，追加一条 `docs/reviews/REVIEW-LOG.md` | 每 10 分钟由计划任务调用 |
-| `dev.bat` | `npm run dev`，缺 `package.json` 直接报错退出 | `dev.bat` |
-| `build.bat` | `npm run build`（tsc 类型检查 + vite build） | `build.bat` |
-| `test.bat` | `npm run test`（vitest run） | `test.bat` |
+| `dev.bat` | `npm run dev`，输出落 `scripts\.cache\logs\dev-<时间戳>.log` | `dev.bat` |
+| `build.bat` | `npm run build`（assets:build → tsc → vite → verify），输出落 `.cache\logs\build-*.log` | `build.bat` |
+| `test.bat` | `npm run test`（vitest run，`tests/domain` 纯逻辑用例），输出落 `.cache\logs\test-*.log` | `test.bat` |
+| `smoke.mjs` | UI 交互冒烟（Playwright-core + 系统 Chrome headless，25 条 DOM/状态断言） | `npm run smoke`（先起 dev） |
+| `shots.mjs` | 版式截图（1440 列表 / 详情抽屉 / 1024 列表），产物落 `.cache\screenshots` | `npm run shots`（先起 dev） |
+| `assets-build.mjs` | 按 `manifests/assets.json` 的 license 门槛产出 `public/img` webp + 缩略图，缺图生成分类色占位 | `npm run assets:build`（`-- --strict` 时缺源图也失败） |
+| `verify.mjs` | 交付断言：dist 无原站外链、卡图覆盖/缺图率、缩略图、尺寸比例、id 对齐 | `npm run verify` |
+| `validate-data.mjs` | 数据契约校验（条数阈值 / 唯一键 / 图片字段） | `npm run validate:data` |
 | `git-pull.bat` | `git pull --ff-only`，不产生意外合并 | `git-pull.bat` |
 | `git-commit.bat` | `git add -A` + 带前缀的提交信息 | `git-commit.bat "feat(catalog): 加筛选"` |
 | `deploy.bat` | 部署占位：托管方案未定，当前返回 `[SKIP]`（exit 2） | 待定后在此补构建 + 上传步骤 |

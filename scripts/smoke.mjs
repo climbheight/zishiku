@@ -1,7 +1,7 @@
 // 前端交互冒烟测试：断言 DOM / 状态，而非仅截图
 // 依赖 playwright-core（复用 E:\code\rea 已装的那份），浏览器用系统 Chrome headless
 import { createRequire } from 'node:module';
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 
 const requireRea = createRequire('E:/code/rea/package.json');
 const { chromium } = requireRea('playwright-core');
@@ -12,6 +12,8 @@ const CHROME = [
 ].find((p) => existsSync(p));
 
 const BASE = process.env.SMOKE_BASE ?? 'http://localhost:5177/';
+const SHOT_DIR = 'scripts/.cache/screenshots';
+mkdirSync(SHOT_DIR, { recursive: true });
 const results = [];
 function check(name, ok, extra = '') {
   results.push({ name, ok, extra });
@@ -139,10 +141,10 @@ try {
 
   check('无运行时报错', errors.length === 0, errors.slice(0, 3).join(' | '));
 
-  await page.screenshot({ path: 'E:/code/zishiku/.smoke-list.png' });
+  await page.screenshot({ path: `${SHOT_DIR}/smoke-list.png` });
 } catch (e) {
   check('异常中断', false, String(e).slice(0, 300));
-  await page.screenshot({ path: 'E:/code/zishiku/.smoke-fail.png' }).catch(() => {});
+  await page.screenshot({ path: `${SHOT_DIR}/smoke-fail.png` }).catch(() => {});
 } finally {
   await browser.close();
 }

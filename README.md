@@ -20,9 +20,12 @@
 ```powershell
 npm install            # 依赖装在项目内，不落 C 盘
 npm run dev            # 开发服务器（默认 5173，被占则顺延）
-npm run build          # tsc --noEmit && vite build → dist/
+npm run assets:build   # 按 manifests/assets.json 的 license 门槛产出 public/img（webp + 缩略 + 占位）
+npm run build          # assets:build → tsc --noEmit → vite build → verify → dist/
 npm run preview        # 预览生产包
+npm run verify         # 交付断言：dist 无原站外链 / 卡图覆盖 / 缩略图 / 尺寸比例
 npm run validate:data  # 数据契约校验（条数/唯一键/图片字段）
+npm run test           # domain 纯逻辑单测（vitest）
 npm run smoke          # UI 交互冒烟（先 npm run dev，默认打 http://localhost:5177/）
 ```
 
@@ -53,7 +56,7 @@ npm run smoke          # UI 交互冒烟（先 npm run dev，默认打 http://lo
 
 ## 已知边界
 
-- 封面为分类色占位；真实图片需按 `docs/architecture/asset-pipeline.md` 的 license 门槛与 manifest 管线补入，尚未接入。
+- 封面仍用分类色渐变占位；素材管线已能产出 webp（`public/img`，构建产物不入库），卡片接图的渲染切换安排在下一期。
 - 姿势粒度：288 张单卡（一行一卡），卡内 5 角度可切换；暂不按 `no` 聚合（无图源时聚合无视觉增益）。
 - 原站导出、对比、无限画布等模块不在本轮范围（tabs 中标灰）。
 
