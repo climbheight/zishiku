@@ -95,10 +95,16 @@ describe('domain/filter · 收藏与排序', () => {
     expect(out.map(keyOf)).toEqual(['SPR-0002']);
   });
 
-  it('按分类排序时同分类相邻', () => {
+  it('按分类排序给出明确的中文拼音序序列（春季→夏季→站姿→坐姿）', () => {
     const out = applyFilters(ITEMS, { ...base, sort: 'cat' });
-    const cats = out.map((i) => i.cat);
-    expect(cats).toEqual(['坐姿', '坐姿', '夏季', '春季', '站姿'].slice().sort((a, b) => a.localeCompare(b, 'zh')));
+    expect(out.map((i) => i.cat)).toEqual(['春季', '夏季', '站姿', '坐姿', '坐姿']);
+    expect(out.map(keyOf)).toEqual([
+      'SPR-0001',
+      'SPR-0002',
+      'P002-全身·标准',
+      'P001-全身·标准',
+      'P001-上半身',
+    ]);
   });
 
   it('收藏优先排序把已收藏项提到最前', () => {
