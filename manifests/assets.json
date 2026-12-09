@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "note": "每条素材必须带 license（self / licensed / cc0 / cc-by）；licensed 需 licenseRef，cc0/cc-by 需 sourceUrl + author。缺项时 assets:build 直接失败。字段说明见 docs/architecture/asset-pipeline.md。",
+  "items": []
+}

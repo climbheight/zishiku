@@ -7,6 +7,9 @@ Thumbs.db
 assets/source/**
 !assets/source/.gitkeep
 
+# 素材构建产物（由 npm run assets:build 生成，不入库）
+public/img/
+
 # 审查工具快照与缓存（不进版本库）
 scripts/.cache/
 
