@@ -57,8 +57,8 @@ npm run smoke
 
 - 未验证 < 768px 移动端布局与触屏手势。
 - 剪贴板内容未断言（headless 权限不稳定，只断言复制入口存在）。
-- 构建产物（dist）仍用 `public/img` 占位：manifest 尚未写入 license 条目，见 `DECISION-2026-12-09-02.md` 的 N1–N4。
-- 图片失败兜底只做了代码路径（`onError` → 渐变占位），未在自动化里造 404 反例。
+- 构建产物 dist 已改用正式图（manifest 2,846 条 owner 授权）：`public/img` 5,692 个 webp / 63.0 MB，`assets:build` 103s；发布前仍须跑 `npm run release:gate`（当前未批准，按设计 exit 1）。
+- 图片失败兜底只做了代码路径（`onError` → 渐变占位），自动化为正向断言；未造 404 反例。
 
 ## 5. 真图下载与接入（2026-12-09）
 
@@ -74,3 +74,5 @@ npm run assets:download -- --limit 10 --tag batch   # 小批量
 - 命名：`assets/source/raw/{poses,costumes}/<id>_<token>.png`、`assets/source/thumbs/.../<id>_<token>.webp`；token 用管线同一套（斜侧 = `tq`），服装 = `cover`。
 - 限速策略：4 路并发，每路请求间隔 800ms；单请求 30s 超时；失败重试 3 次。中途曾因无超时挂死（2,640/5,692 停止增长），补 `AbortSignal.timeout(30_000)` 后重启续传，已下载文件自动跳过。
 - 前端接入：`src/domain/asset.ts` 管路径（纯函数，8 条单测），`CatalogCard` 读 thumbs、`DetailDrawer` 读 raw，`onError` 回落分类色渐变；dev 读 `assets/source`，build 读 `public/img`。
+- 正式图落库（DECISION-2026-12-09-02 N1–N4）：`npm run assets:manifest` 生成 2,846 条（poses 1,439 + costumes 1,407），license=`owner`、ownerRef=`docs/reviews/DECISION-2026-12-09-02.md`；`assets:build` 源图 2,846 / 占位 0；`verify` 卡图覆盖 1,695/1,695、缩略图 2,846 张、比例抽检 40 张合规。
+- 同一套 smoke 跑两种图源：dev（`/assets/source`）29/29；preview（`/img`，512×640 webp）29/29。

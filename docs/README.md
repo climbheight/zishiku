@@ -35,5 +35,6 @@
 ## 5. 审查联动
 
 - 标准清单：`REVIEW-STANDARD.md`（S1–S8 与工程交付条目）。
+- 授权复核：对外交付 / 上线 / 开放注册前跑 `npm run release:gate`，清单在 `manifests/authorization.json`（范围 / 期限 / 凭证 / 批准位）。复核记录与凭证随 `docs/reviews/` 留档；未过门禁不许出包。
 - 流水：`reviews/REVIEW-LOG.md`，一条一条追加，只记变化与结论。
 - 红灯（FAIL）必须当天修；黄灯（WARN）进当天待办；绿灯只留流水，不打扰。

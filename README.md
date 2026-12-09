@@ -21,6 +21,8 @@
 npm install            # 依赖装在项目内，不落 C 盘
 npm run dev            # 开发服务器（默认 5173，被占则顺延）
 npm run assets:download  # 抓原站 o/t 两档图到 assets/source（本地开发用，不入库）；-- --limit 10 可小批量
+npm run assets:manifest # 按 assets/source 实存文件生成 manifest（license=owner + ownerRef）
+npm run release:gate   # 对外发布前的授权复核门禁（当前未批准，按设计 exit 1）
 npm run assets:build   # 按 manifests/assets.json 的 license 门槛产出 public/img（webp + 缩略 + 占位）
 npm run build          # assets:build → tsc --noEmit → vite build → verify → dist/
 npm run preview        # 预览生产包
@@ -58,7 +60,8 @@ npm run smoke          # UI 交互冒烟（先 npm run dev，默认打 http://lo
 
 ## 已知边界
 
-- 构建产物仍为占位：`manifests/assets.json` 待老板拍板 license 归类后才写 `licenseRef/author`，在那之前 `assets:build` 不跑 `--strict`；开发期（dev）看的是 `assets/source` 真图。
+- 构建产物用正式图：`manifests/assets.json` 2,846 条按 `license: owner` + `ownerRef` 归类，`public/img` 5,692 个 webp（63 MB，不入库）。
+- 对外交付 / 上线 / 开放注册前必须跑 `npm run release:gate`：`manifests/authorization.json` 需补齐期限并置 `releaseApproved: true`，未过门禁不得出交付包。
 - 姿势粒度：288 张单卡（一行一卡），卡内 5 角度可切换；暂不按 `no` 聚合（无图源时聚合无视觉增益）。
 - 原站导出、对比、无限画布等模块不在本轮范围（tabs 中标灰）。
 

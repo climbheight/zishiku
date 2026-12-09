@@ -30,6 +30,7 @@
 10. **内容与版权**：受版权保护的图片不进交付物；构建期断言 `dist` 内无外链图片域名。
 11. **提交纪律**：Conventional Commits（`feat|fix|docs|refactor|test|chore(scope): 说明`），一次提交一件事。
 12. **可复现**：从干净环境 `npm install` + `scripts\build.bat` 能出产物，命令只从 `scripts\` 走。
+13. **授权复核门禁**：对外交付 / 上线 / 开放注册前必须跑 `npm run release:gate`；`manifests/authorization.json` 须有范围、期限、凭证、`releaseApproved: true`，且 `owner` 条目 `ownerRef` 齐全。未留证或复核过期一律 exit 1，不得出交付包；本地测试与内部演示不受此门禁限制。
 
 ## C. 判定与处置
 

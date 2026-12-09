@@ -19,11 +19,13 @@ public/img/<id>_<angle>.{webp,jpg}   构建产物（生成的缩略/中图/占�
 manifest 每条必须有 `license` 字段，取值只允许：
 
 - `self`（自有拍摄/绘制）
+- `owner`（老板自有授权，需写 `ownerRef`：授权凭证编号或文件名）
 - `licensed`（已购/已获书面授权，需写 `licenseRef`）
 - `cc0` / `cc-by`（公共领域或署名许可，需写 `sourceUrl` + `author`）
 
 **没有 `license` 的图，`assets-build` 直接失败并列出文件名**，不允许"先放进去再说"。
-原站 CDN 图片只作开发期版式对照，永不进入交付产物（构建断言会拦）。
+
+授权已具备（老板方持有，见 `docs/reviews/DECISION-2026-12-09-02.md`）：源图可用于本地测试、内部演示与内部交付。**面向用户之前（对外交付 / 上线 / 开放注册）必须走一次授权复核并留证**（范围、期限、凭证、可复用边界），复核未过不得发布；门禁命令为 `npm run release:gate`，未留证 exit 1。构建期仍断言产物不含原站 CDN 外链。
 
 ## 3. 开发期对照（可选，不影响交付）
 
@@ -40,7 +42,7 @@ VITE_IMG_BASE=https://pwimg.0vo.pro npm run dev   # 仅本地看版式
 ## 5. 增量补充流程（老板的日常动作）
 
 1. 把图丢进 `assets/source/`，按 `<id>_<angle>.png` 命名（角度：front/high/low/side/tq）
-2. 在 `manifests/assets.json` 补一行：`license`、`author`、`sourceUrl`（按需）
+2. 在 `manifests/assets.json` 补一行：`license`（自有写 `owner`，需带 `ownerRef`）、`author`、`sourceUrl`（按需）
 3. 跑 `npm run assets:build`，脚本产出 webp + 缩略并校验尺寸比例
 4. 跑 `npm run verify`，缺图率、外链、尺寸全部过才算完
 
