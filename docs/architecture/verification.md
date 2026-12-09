@@ -7,13 +7,17 @@
 
 ```powershell
 npm run validate:data   # 数据契约
-npm run build           # tsc --noEmit + vite build
+npm run test            # domain 纯逻辑单测（vitest）
+npm run assets:build    # 素材构建（license 门槛 + 占位）
+npm run build           # assets:build → tsc → vite → verify
 ```
 
 最近一次结果：
 
 - `validate-data`：`poses.json` 288 条 / 唯一 `no` 80 个；`costumes.json` 1,407 条 / 唯一 `id` 1,407 个；缺图字段 0。
-- `build`：1670 模块，`dist/index.html` 0.71 kB、`index-*.css` 19.5 kB（gzip 4.6）、`data-vendor-*.js` 106.0 kB（gzip 28.1）、`index-*.js` 298.8 kB（gzip 97.1）；无 chunk 体积告警。
+- `test`：3 个测试文件、28 条用例全通过（filter 12 / schema 9 / favorites 7）。
+- `assets:build`：manifest 0 条 → 期望 1695 个卡图，生成占位 1695（首跑 56.4 s，二次命中缓存）。
+- `build`：1672 模块，`dist/index.html` 0.71 kB、`index-*.css` 20.6 kB（gzip 4.7）、`data-vendor-*.js` 106 kB（gzip 28.1）、`index-*.js` 296.8 kB（gzip 96.4）；verify 四项断言全过（外链 0、覆盖 1695/1695、缩略图齐全、比例抽检 40 张合规）。
 
 ## 2. UI 冒烟（需要 dev server）
 

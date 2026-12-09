@@ -57,3 +57,37 @@
 - [FAIL] S10 文档承诺但 package.json 没有：assets:build, verify
 
 
+## 2026-12-09 21:24  RED
+
+- 新增 2 / 修改 24 / 删除 0
+- 新增：docs\assets\list-light-poses.png、scripts\shot-light.mjs
+- 改动：.gitignore、.shot-1024.png、.shot-drawer.png、.smoke-list.png、docs\architecture\technical-report.md、docs\architecture\verification.md、docs\assets\detail-drawer.png、docs\assets\list-1024.png
+- [WARN] S8 文件清单已变化（当前 40c55d7cd536506b），重跑 scripts\tree.bat
+- [WARN] S9 tests 下没有测试文件：核心纯逻辑必须有测试
+- [FAIL] S10 文档承诺但 package.json 没有：assets:build, verify
+
+
+## 2026-12-09 21:34  RED
+
+- 新增 0 / 修改 1 / 删除 0
+- 改动：docs\reviews\REVIEW-LOG.md
+- [WARN] S8 文件清单已变化（当前 40c55d7cd536506b），重跑 scripts\tree.bat
+- [WARN] S9 tests 下没有测试文件：核心纯逻辑必须有测试
+- [FAIL] S10 文档承诺但 package.json 没有：assets:build, verify
+
+
+
+## 2026-12-09 21:40  移交（人工记录）
+
+- 老板正式将整改单 ZSK-2026-12-09-01（R1/R2/R3）移交构建方，当前执行 R2（P0：assets:build + verify）。
+- 审查方转入待命：只写日志与文档，不改代码、不改数据、不跑构建；等老板通知后启动 verify/test/build 复核。
+- D1（poses/costumes 版权）仍未决，结论持续标注"存在未决版权项"。
+
+## 2026-12-09 21:44  YELLOW
+
+- 新增 3399 / 修改 14 / 删除 0
+- 新增：assets\source\.gitkeep、manifests\assets.json、public\img\AUT-0001_cover.webp、public\img\AUT-0001_cover_thumb.webp、public\img\AUT-0003_cover.webp、public\img\AUT-0003_cover_thumb.webp、public\img\AUT-0004_cover.webp、public\img\AUT-0004_cover_thumb.webp
+- 改动：.gitignore、docs\reviews\REVIEW-LOG.md、package.json、package-lock.json、scripts\build.bat、scripts\shots.mjs、scripts\smoke.mjs、scripts\test.bat
+- [WARN] S8 文件清单已变化（当前 73af2b1ed6b5f848），重跑 scripts\tree.bat
+
+
