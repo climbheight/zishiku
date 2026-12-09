@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "assets:build": "node scripts/assets-build.mjs",
+    "assets:download": "node scripts/download-assets.mjs",
     "build": "npm run assets:build && tsc --noEmit && vite build && npm run verify",
     "preview": "vite preview",
     "test": "vitest run",

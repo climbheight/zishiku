@@ -14,6 +14,7 @@
 | `smoke.mjs` | UI 交互冒烟（Playwright-core + 系统 Chrome headless，25 条 DOM/状态断言） | `npm run smoke`（先起 dev） |
 | `shots.mjs` | 版式截图（1440 列表 / 详情抽屉 / 1024 列表），产物落 `.cache\screenshots` | `npm run shots`（先起 dev） |
 | `assets-build.mjs` | 按 `manifests/assets.json` 的 license 门槛产出 `public/img` webp + 缩略图，缺图生成分类色占位 | `npm run assets:build`（`-- --strict` 时缺源图也失败） |
+| `download-assets.mjs` | 直取原站 `o`（PNG 原图）/ `t`（webp 缩略）两档落 `assets/source`：4 路并发、每路 800ms 间隔、失败重试 3 次、校验文件头、已存在跳过；清单/缺失/体积统计落 `scripts/.cache/download` | `download-assets.bat`（或 `npm run assets:download`）；小批量 `-- --limit 10 --tag batch` |
 | `verify.mjs` | 交付断言：dist 无原站外链、卡图覆盖/缺图率、缩略图、尺寸比例、id 对齐 | `npm run verify` |
 | `validate-data.mjs` | 数据契约校验（条数阈值 / 唯一键 / 图片字段） | `npm run validate:data` |
 | `git-pull.bat` | `git pull --ff-only`，不产生意外合并 | `git-pull.bat` |
