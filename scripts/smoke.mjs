@@ -12,6 +12,11 @@ const CHROME = [
 ].find((p) => existsSync(p));
 
 const BASE = process.env.SMOKE_BASE ?? 'http://localhost:5177/';
+// source=dev 直接读 assets/source；built=preview/dist 读 public/img 构建产物
+const IMG_MODE = process.env.SMOKE_IMG_MODE ?? 'source';
+// built 模式没有类别子目录：/img/<id>_<angle>.webp
+const cardImgPath = (kind) => (IMG_MODE === 'built' ? '/img/' : `/assets/source/thumbs/${kind}/`);
+const detailImgPath = (kind) => (IMG_MODE === 'built' ? '/img/' : `/assets/source/raw/${kind}/`);
 const SHOT_DIR = 'scripts/.cache/screenshots';
 mkdirSync(SHOT_DIR, { recursive: true });
 const results = [];
@@ -66,7 +71,7 @@ try {
   const cardImg = await cards.first().locator('img').first().evaluate((el) => ({ src: el.currentSrc, w: el.naturalWidth }));
   check(
     '首卡缩略图加载成功',
-    cardImg.w > 0 && cardImg.src.includes('/assets/source/thumbs/poses/'),
+    cardImg.w > 0 && cardImg.src.includes(cardImgPath('poses')),
     `${cardImg.src} w=${cardImg.w}`,
   );
 
@@ -95,7 +100,7 @@ try {
     /* 落到下面的断言里报错 */
   }
   const d0 = await detailImgStat();
-  check('抽屉原图加载成功', d0.w > 0 && d0.src.includes('/assets/source/raw/'), `${d0.src} w=${d0.w}`);
+  check('抽屉原图加载成功', d0.w > 0 && d0.src.includes(detailImgPath('poses')), `${d0.src} w=${d0.w}`);
 
   // 角度切换：一张卡固定 5 个角度 chip
   const stack = dlg.locator('button[aria-pressed]');
@@ -120,7 +125,7 @@ try {
       /* 落到断言 */
     }
     const d1 = await detailImgStat();
-    check('切角度后原图换图并加载', d1.w > 0 && d1.src !== d0.src && d1.src.includes('/assets/source/raw/'), `${d1.src} w=${d1.w}`);
+    check('切角度后原图换图并加载', d1.w > 0 && d1.src !== d0.src && d1.src.includes(detailImgPath('poses')), `${d1.src} w=${d1.w}`);
   }
 
   // 复制按钮存在（不真正断言剪贴板内容，headless 权限不稳定）
@@ -184,7 +189,7 @@ try {
   const costumeLabel = await cards.first().innerText();
   check('服装卡片有内容', costumeLabel.length > 0, costumeLabel.slice(0, 30));
   const costumeImg = await cards.first().locator('img').first().evaluate((el) => ({ src: el.currentSrc, w: el.naturalWidth }));
-  check('服装首卡缩略图加载成功', costumeImg.w > 0 && costumeImg.src.includes('/assets/source/thumbs/costumes/'), `${costumeImg.src} w=${costumeImg.w}`);
+  check('服装首卡缩略图加载成功', costumeImg.w > 0 && costumeImg.src.includes(cardImgPath('costumes')), `${costumeImg.src} w=${costumeImg.w}`);
 
   // 严格模式下的虚拟列表：滚动到底不报错
   await page.locator('div.overflow-y-auto').first().evaluate((el) => { el.scrollTop = el.scrollHeight * 0.5; });
